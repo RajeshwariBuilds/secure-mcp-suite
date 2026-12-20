@@ -1,6 +1,8 @@
 import sqlite3
+import time
 from pathlib import Path
 from mcp.server.fastmcp import FastMCP
+from sql_guard import validate_query, UnsafeQueryError
 
 mcp = FastMCP("sql-server")
 
@@ -8,10 +10,16 @@ DB_PATH = Path(__file__).resolve().parent / "company.db"
 MAX_ROWS = 50
 
 
-def get_conn():
+def get_conn(timeout_s: float = 2.0):
     # mode=ro: database read-only khulta hai (defence in depth)
     uri = DB_PATH.as_uri() + "?mode=ro"
-    return sqlite3.connect(uri, uri=True)
+    conn = sqlite3.connect(uri, uri=True)
+    deadline = time.monotonic() + timeout_s
+    # har 10000 VM steps pe check: time ho gaya to query abort
+    conn.set_progress_handler(
+        lambda: 1 if time.monotonic() > deadline else 0, 10000
+    )
+    return conn
 
 
 def table_names(conn):
@@ -49,7 +57,11 @@ def describe_table(table_name: str) -> dict:
 
 @mcp.tool()
 def run_query(sql: str) -> dict:
-    """SQL query chalata hai aur max 50 rows lautata hai."""
+    """Sirf SELECT query chalata hai (max 50 rows, 2 second timeout)."""
+    try:
+        validate_query(sql)
+    except UnsafeQueryError as e:
+        return {"error": f"Blocked: {e}"}
     try:
         with get_conn() as conn:
             cur = conn.execute(sql)

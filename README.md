@@ -6,3 +6,4 @@ Secure MCP servers + LangGraph agent with SQL validation, auth, audit logs.
 | 1 | Hello-world MCP server | ✅ |
 | 2 | Sample database (seed script) | ✅ |
 | 3 | SQL MCP server (list_tables, describe_table, run_query) | ✅ |
+| 4 | sqlglot SELECT-only guard, table allow-list, 2s timeout, 50-row limit + 20 pytest tests | ✅ |
