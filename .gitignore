@@ -4,3 +4,4 @@ __pycache__/
 *.db
 audit.jsonl
 .pytest_cache/
+issues.json
