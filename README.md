@@ -8,3 +8,4 @@ Secure MCP servers + LangGraph agent with SQL validation, auth, audit logs.
 | 3 | SQL MCP server (list_tables, describe_table, run_query) | ✅ |
 | 4 | sqlglot SELECT-only guard, table allow-list, 2s timeout, 50-row limit + 20 pytest tests | ✅ |
 | 5 | Issues MCP server (search, read, create with approval flag) | ✅ |
+| 6 | Docs MCP server (BM25 search_docs with sources) | ✅ |
