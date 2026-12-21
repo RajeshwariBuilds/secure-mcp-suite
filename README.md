@@ -10,3 +10,4 @@ Secure MCP servers + LangGraph agent with SQL validation, auth, audit logs.
 | 5 | Issues MCP server (search, read, create with approval flag) | ✅ |
 | 6 | Docs MCP server (BM25 search_docs with sources) | ✅ |
 | 7 | Remote HTTP transport: bearer auth, per-tool scopes, rate limit, body limit (10 tests) | ✅ |
+| 8 | Audit log (JSONL): har tool call ka role, tool, arguments, outcome, latency; tokens kabhi log nahi hote (10 tests) | ✅ |
