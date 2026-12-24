@@ -1,3 +1,7 @@
 mcp[cli]<2
 sqlglot
 pytest
+langgraph
+langchain
+langchain-mcp-adapters
+langchain-ollama
