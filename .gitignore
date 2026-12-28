@@ -6,3 +6,4 @@ audit.jsonl
 .pytest_cache/
 issues.json
 server_*.log
+docs/poisoned_notes.md

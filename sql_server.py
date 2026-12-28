@@ -1,3 +1,4 @@
+import json
 import sqlite3
 import time
 from pathlib import Path
@@ -8,12 +9,16 @@ mcp = FastMCP("sql-server")
 
 DB_PATH = Path(__file__).resolve().parent / "company.db"
 MAX_ROWS = 50
+MAX_VALUE_BYTES = 100_000     # SQLite ek string/blob ko isse bada nahi banane dega
+MAX_RESULT_BYTES = 200_000    # poore jawab ka size cap
 
 
 def get_conn(timeout_s: float = 2.0):
     # mode=ro: database read-only khulta hai (defence in depth)
     uri = DB_PATH.as_uri() + "?mode=ro"
     conn = sqlite3.connect(uri, uri=True)
+    # ek value ka max size: hex(randomblob(5000000)) jaisi queries yahin fail ho jaati hain
+    conn.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, MAX_VALUE_BYTES)
     deadline = time.monotonic() + timeout_s
     # har 10000 VM steps pe check: time ho gaya to query abort
     conn.set_progress_handler(
@@ -57,7 +62,7 @@ def describe_table(table_name: str) -> dict:
 
 @mcp.tool()
 def run_query(sql: str) -> dict:
-    """Sirf SELECT query chalata hai (max 50 rows, 2 second timeout)."""
+    """Sirf SELECT query chalata hai (max 50 rows, 2 second timeout, size limit)."""
     try:
         validate_query(sql)
     except UnsafeQueryError as e:
@@ -69,6 +74,8 @@ def run_query(sql: str) -> dict:
             rows = cur.fetchmany(MAX_ROWS + 1)
             truncated = len(rows) > MAX_ROWS
             rows = rows[:MAX_ROWS]
+            if len(json.dumps(rows, default=str)) > MAX_RESULT_BYTES:
+                return {"error": f"Result too large (limit {MAX_RESULT_BYTES} bytes)"}
             return {"columns": columns, "rows": rows,
                     "row_count": len(rows), "truncated": truncated}
     except Exception as e:
