@@ -7,3 +7,4 @@ audit.jsonl
 issues.json
 server_*.log
 docs/poisoned_notes.md
+*.code-workspace
