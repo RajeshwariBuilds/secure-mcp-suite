@@ -1,0 +1,20 @@
+x-server: &server
+  build: .
+  image: secure-mcp-suite
+  env_file: .env
+  volumes: ["./data:/data"]
+  restart: unless-stopped
+
+services:
+  sql:
+    <<: *server
+    command: ["python", "run_http.py", "sql"]
+    ports: ["127.0.0.1:8001:8001"]
+  issues:
+    <<: *server
+    command: ["python", "run_http.py", "issues"]
+    ports: ["127.0.0.1:8002:8002"]
+  docs:
+    <<: *server
+    command: ["python", "run_http.py", "docs"]
+    ports: ["127.0.0.1:8003:8003"]

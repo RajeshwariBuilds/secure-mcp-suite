@@ -219,4 +219,5 @@ class AuthMiddleware:
 
 def run_secure(mcp, port: int):
     app = AuthMiddleware(mcp.streamable_http_app(), server_name=mcp.name)
-    uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")
+    host = os.getenv("BIND_HOST", "127.0.0.1")
+    uvicorn.run(app, host=host, port=port, log_level="warning")
