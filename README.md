@@ -224,3 +224,6 @@ To use Groq instead, set `LLM_PROVIDER=groq`, `GROQ_API_KEY` and `GROQ_MODEL` in
 | 13 | Docker Compose, GitHub Actions CI | planned |
 | 14 | Demo video, final polish | planned |
 
+## Author
+
+Rajeshwari Shirsat. B.Tech AI & ML. GitHub: [RajeshwariBuilds](https://github.com/RajeshwariBuilds)
